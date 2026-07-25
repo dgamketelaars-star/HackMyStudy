@@ -4,11 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HackMyStudy</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem("hackmystudy-theme");
+            if (saved === "light" || saved === "dark") {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <div class="container">
+
+    <div class="topbar">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Wissel van thema"></button>
+    </div>
 
     <div class="hero">
         <span class="wordmark">🚀 HackMyStudy</span>
@@ -27,6 +39,7 @@
 </div>
 
 <script src="js/manifest.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/app.js"></script>
 
 </body>

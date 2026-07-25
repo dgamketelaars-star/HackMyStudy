@@ -41,8 +41,11 @@ async function renderModule() {
         return;
     }
 
-    document.getElementById("topbar").innerHTML =
-        `<a class="back" href="course.html?course=${encodeURIComponent(courseSlug)}">← ${course.title}</a>`;
+    // Alleen de terug-link zelf bijwerken (niet #topbar.innerHTML overschrijven) —
+    // anders verdwijnt de thema-schakelaar die ook in de topbar staat.
+    const backLink = document.querySelector("#topbar .back");
+    backLink.href = `course.html?course=${encodeURIComponent(courseSlug)}`;
+    backLink.textContent = `← ${course.title}`;
 
     const module = findModule(course, moduleNumber);
     if (!module) {
@@ -76,7 +79,7 @@ async function renderModule() {
             // weergave door een leidende "# Titel"-regel uit de markdown te strippen
             const withoutLeadingTitle = markdown.replace(/^#[^\n]*\n+/, "");
             contentEl.innerHTML = marked.parse(withoutLeadingTitle);
-            await renderVisuals(contentEl);
+            await renderVisuals(contentEl, currentEffectiveTheme());
 
             const storageKey = `hackmystudy-audio-${courseSlug}-${module.number}`;
             initAudioBar(markdown, storageKey);

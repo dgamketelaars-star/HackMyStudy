@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HackMyStudy</title>
+    <script>
+        (function () {
+            var saved = localStorage.getItem("hackmystudy-theme");
+            if (saved === "light" || saved === "dark") {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,6 +20,7 @@
 
     <div class="topbar">
         <a class="back" href="index.html">← Cursussen</a>
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Wissel van thema"></button>
     </div>
 
     <div class="hero" id="course-header">
@@ -29,6 +38,7 @@
 </div>
 
 <script src="js/manifest.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/course.js"></script>
 
 </body>

@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HackMyStudy</title>
+    <script>
+        // Voorkomt een flits van het verkeerde thema: moet synchroon en vóór
+        // de stylesheet draaien, kan dus niet in een extern/uitgesteld bestand.
+        (function () {
+            var saved = localStorage.getItem("hackmystudy-theme");
+            if (saved === "light" || saved === "dark") {
+                document.documentElement.setAttribute("data-theme", saved);
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,6 +22,7 @@
 
     <div class="topbar" id="topbar">
         <a class="back" href="index.html">← Cursussen</a>
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Wissel van thema"></button>
     </div>
 
     <div class="reader-header" id="reader-header">
@@ -58,6 +69,7 @@
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
 <script src="js/manifest.js"></script>
+<script src="js/theme.js"></script>
 <script src="js/visuals.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/qa.js"></script>
