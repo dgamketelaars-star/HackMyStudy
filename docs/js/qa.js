@@ -18,7 +18,7 @@ const QA_LOCAL_PROBE_TIMEOUT_MS = 1200;
 // (zie deploy/cloudflare-worker-qa.js), zet hier de uitgegeven workers.dev-URL
 // (of eigen domein), incl. "/ask", bv. "https://hackmystudy-qa.jouwnaam.workers.dev/ask".
 // Dit is de enige regel die je hoeft aan te passen — geen key, geen secret.
-const QA_HOSTED_ENDPOINT = "";
+const QA_HOSTED_ENDPOINT = "https://hackmystudy-qa.danielleketelaars.workers.dev/ask";
 const QA_HOSTED_PROBE_TIMEOUT_MS = 4000;
 
 let qaContext = null;

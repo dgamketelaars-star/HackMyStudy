@@ -1,0 +1,3 @@
+name = "hackmystudy-qa"
+main = "cloudflare-worker-qa.js"
+compatibility_date = "2026-07-25"
