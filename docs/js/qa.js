@@ -14,11 +14,19 @@
 const QA_LOCAL_ENDPOINT = "http://127.0.0.1:8765/ask";
 const QA_LOCAL_PROBE_TIMEOUT_MS = 1200;
 
+// Lege string = nog niet gedeployed. Zodra je de Cloudflare Worker deployed
+// (zie deploy/cloudflare-worker-qa.js), zet hier de uitgegeven workers.dev-URL
+// (of eigen domein), incl. "/ask", bv. "https://hackmystudy-qa.jouwnaam.workers.dev/ask".
+// Dit is de enige regel die je hoeft aan te passen — geen key, geen secret.
+const QA_HOSTED_ENDPOINT = "";
+const QA_HOSTED_PROBE_TIMEOUT_MS = 4000;
+
 let qaContext = null;
 let qaSectionTexts = [];
 let qaCurrentSectionIndex = 0;
 let qaConversation = [];
 let qaLocalServerAvailable = null; // null = nog niet gecontroleerd
+let qaResolvedEndpoint = null; // welk endpoint (local/hosted) daadwerkelijk gebruikt wordt
 
 function splitModuleIntoSections(markdown) {
     const withoutLeadingTitle = markdown.replace(/^#[^\n]*\n+/, "");
@@ -63,6 +71,39 @@ async function probeLocalServer() {
     return qaLocalServerAvailable;
 }
 
+async function probeHostedServer() {
+    if (!QA_HOSTED_ENDPOINT) return false;
+    try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), QA_HOSTED_PROBE_TIMEOUT_MS);
+        const response = await fetch(QA_HOSTED_ENDPOINT.replace("/ask", "/health"), {
+            signal: controller.signal,
+        });
+        clearTimeout(timeout);
+        return response.ok;
+    } catch (err) {
+        return false;
+    }
+}
+
+// Probeert eerst de lokale server (werkt alleen als je zelf qa_server.py draait
+// op dit apparaat), dan de gehoste versie (werkt overal, als je die deployed
+// hebt). Geeft null terug als geen van beide bereikbaar is.
+async function resolveEndpoint() {
+    if (qaResolvedEndpoint !== null) return qaResolvedEndpoint || null;
+
+    if (await probeLocalServer()) {
+        qaResolvedEndpoint = QA_LOCAL_ENDPOINT;
+        return qaResolvedEndpoint;
+    }
+    if (await probeHostedServer()) {
+        qaResolvedEndpoint = QA_HOSTED_ENDPOINT;
+        return qaResolvedEndpoint;
+    }
+    qaResolvedEndpoint = ""; // "gecontroleerd, niets gevonden" onderscheiden van "nog niet gecontroleerd"
+    return null;
+}
+
 function addMessage(role, text) {
     const messagesEl = document.getElementById("qa-messages");
     const bubble = document.createElement("div");
@@ -81,16 +122,17 @@ async function askQuestion(question) {
     const thinkingBubble = addMessage("assistant", "Even denken…");
     thinkingBubble.classList.add("qa-bubble-thinking");
 
-    const available = await probeLocalServer();
+    const endpoint = await resolveEndpoint();
 
-    if (!available) {
+    if (!endpoint) {
         thinkingBubble.remove();
         addMessage(
             "assistant",
             "Deze functie heeft nog geen actieve verbinding met een AI-model. " +
             "Start lokaal 'python scripts/qa_server.py' (met je OPENAI_API_KEY " +
-            "ingesteld) als je nu op je eigen computer leest, of zie PIPELINE.md " +
-            "voor de opties om dit ook vanaf je telefoon te laten werken."
+            "ingesteld) als je nu op je eigen computer leest, of deploy de " +
+            "gehoste versie om dit ook vanaf je telefoon te laten werken — " +
+            "zie PIPELINE.md, sectie 'Interactief vragen'."
         );
         return;
     }
@@ -98,7 +140,7 @@ async function askQuestion(question) {
     const section = qaSectionTexts[qaCurrentSectionIndex] || { title: qaContext.moduleTitle, text: "" };
 
     try {
-        const response = await fetch(QA_LOCAL_ENDPOINT, {
+        const response = await fetch(endpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -112,7 +154,7 @@ async function askQuestion(question) {
         });
         thinkingBubble.remove();
         if (!response.ok) {
-            addMessage("assistant", `De lokale server gaf een fout terug (${response.status}).`);
+            addMessage("assistant", `De server gaf een fout terug (${response.status}).`);
             return;
         }
         const data = await response.json();

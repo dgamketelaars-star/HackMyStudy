@@ -234,10 +234,14 @@ vragenpaneel volledig — geverifieerd met een echte aanroep (zie eindrapport). 
 dit endpoint automatisch (met een timeout van 1,2s) en toont een eerlijke melding als de server niet
 draait, in plaats van een nep-antwoord.
 
-**Wat nog een echte keuze van jou vereist (niet zelf gedaan — nieuw account + credentials):**
-lezen op je telefoon, onderweg, vereist een gehoste backend (de lokale server is dan niet
-bereikbaar). `deploy/cloudflare-worker-qa.js` is klaar om te deployen zodra je dat wilt — zie de
-instructies bovenin dat bestand. Dit is bewust niet zelf aangemaakt/geactiveerd.
+**Op je telefoon werkt dit nog niet vanzelf** — daar draait geen lokale server, dus er is niets om
+de vraag aan te stellen (geen "vergeten API key", gewoon geen bereikbare backend). Vereist een
+gehoste backend, en dus een nieuw (gratis) account — bewust niet zelf aangemaakt.
+`deploy/cloudflare-worker-qa.js` is kant-en-klaar (inclusief CORS beperkt tot
+`https://dgamketelaars-star.github.io`), en `docs/js/qa.js` probeert automatisch eerst de lokale
+server en dan de gehoste `QA_HOSTED_ENDPOINT` (nu nog leeg). Na deployen hoeft alleen die ene regel
+ingevuld te worden met de uitgegeven `workers.dev`-URL — zie de stappen bovenin
+`deploy/cloudflare-worker-qa.js`.
 
 ## Bestanden die tijdelijk/cache zijn
 

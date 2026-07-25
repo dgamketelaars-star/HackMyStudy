@@ -10,18 +10,26 @@
  * zonder jouw akkoord doe (nieuw account + credentials).
  *
  * Deploy-stappen (samengevat, zie ook PIPELINE.md):
- *   1. Maak een gratis Cloudflare-account (workers.cloudflare.com).
+ *   1. Maak een gratis Cloudflare-account (dash.cloudflare.com/sign-up).
  *   2. Installeer wrangler: npm install -g wrangler
- *   3. wrangler login
- *   4. wrangler secret put OPENAI_API_KEY   (plak je key, wordt niet in code opgeslagen)
- *   5. wrangler deploy deploy/cloudflare-worker-qa.js
- *   6. Vervang QA_LOCAL_ENDPOINT in docs/js/qa.js door de uitgegeven
- *      workers.dev-URL (of een eigen domein).
+ *   3. wrangler login   (opent een browserscherm om je nieuwe account te koppelen)
+ *   4. wrangler secret put OPENAI_API_KEY   (plak je key als het gevraagd wordt —
+ *      komt terecht in Cloudflare's secret-opslag, nooit in dit bestand of in Git)
+ *   5. wrangler deploy deploy/cloudflare-worker-qa.js --name hackmystudy-qa
+ *      (geeft een URL terug zoals https://hackmystudy-qa.jouw-account.workers.dev)
+ *   6. Vul in docs/js/qa.js de constante QA_HOSTED_ENDPOINT in met die URL + "/ask",
+ *      bv. "https://hackmystudy-qa.jouw-account.workers.dev/ask" — dat is de
+ *      enige aanpassing die nodig is, commit + push die ene regel.
+ *   7. Test: open de site op je telefoon (mobiel netwerk, niet thuis-wifi, om
+ *      zeker te weten dat het niet toevallig via je lokale server gaat), stel
+ *      een vraag.
  *
- * Dit bestand bevat geen key en geen andere secrets.
+ * Dit bestand bevat geen key en geen andere secrets. ALLOWED_ORIGIN hieronder
+ * staat al vast op je eigen GitHub Pages-adres, dus alleen jouw site kan deze
+ * Worker aanroepen — niet elke willekeurige website die de URL zou raden.
  */
 
-const ALLOWED_ORIGIN = "*"; // beperk dit tot je eigen GitHub Pages-origin zodra je live gaat
+const ALLOWED_ORIGIN = "https://dgamketelaars-star.github.io"; // alleen jouw eigen HackMyStudy-site mag deze Worker aanroepen
 
 const QA_SYSTEM_PROMPT = `Je bent de interactieve leerbegeleider van HackMyStudy. Je beantwoordt
 een vraag die de gebruiker stelt terwijl hij een specifieke, al vertaalde cursusmodule leest. Je
