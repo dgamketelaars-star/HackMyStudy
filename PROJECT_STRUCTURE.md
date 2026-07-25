@@ -77,9 +77,10 @@ Voor de volgorde waarin deze scripts elkaar opvolgen: zie [PIPELINE.md](PIPELINE
 | `js/audio.js` | Luistermodus: speech-preparation-laag + afspeel-engine (Web Speech API). |
 | `js/qa.js` | Interactief vragenpaneel: FAB-knop, snelle acties, vrij tekstveld, context-tracking. |
 | `js/manifest.js` | Gedeelde helper om `content/manifest.json` op te halen (`loadManifest`, `findCourse`, `findModule`). |
+| `js/theme.js` | Licht/donker-schakelaar: knop, onthouden via `localStorage`, en het opnieuw tekenen van Mermaid-diagrammen na een wissel. |
 | `content/manifest.json` | Gegenereerd door `publish_docs.py` — niet handmatig bewerken. |
 | `content/<cursus-slug>/module-<n>.md` | Gepubliceerde vertaalde modules — niet handmatig bewerken. |
-| `css/style.css` | Het volledige ontwerp: donker, groen accent, mobile-first met laptop-breakpoint, incl. audiobalk/vragenpaneel/visuals. |
+| `css/style.css` | Het volledige ontwerp: groen accent, mobile-first met laptop-breakpoint, incl. audiobalk/vragenpaneel/visuals. Donker is de standaardidentiteit; licht schakelt dezelfde kleurtokens om (systeemvoorkeur of handmatig, zie `js/theme.js`). |
 | `.nojekyll` | Leeg bestand — schakelt GitHub Pages' standaard Jekyll-verwerking uit (zie README.md, sectie Deployment). |
 
 `docs/` is de map die GitHub Pages publiceert (repo → Settings → Pages → Deploy from a branch →
