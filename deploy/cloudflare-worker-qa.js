@@ -109,10 +109,28 @@ ${question}`;
     }
 
     const result = await openaiResponse.json();
-    return new Response(JSON.stringify({ answer: result.output_text }), {
+    return new Response(JSON.stringify({ answer: extractOutputText(result) }), {
         status: 200,
         headers: { "Content-Type": "application/json", ...corsHeaders() },
     });
+}
+
+// De Python/JS OpenAI-SDK's `response.output_text` is een gemaksveld dat de SDK
+// zelf berekent — de RUWE API-response (die we hier krijgen via een kale fetch,
+// zonder SDK) heeft die vorm niet. De tekst zit genest op
+// output[].content[].text. Ontdekt doordat de eerste live test een leeg "{}"
+// antwoord gaf (JSON.stringify laat undefined-velden gewoon weg, dus dat
+// verklaarde meteen waarom er geen foutmelding was).
+function extractOutputText(result) {
+    for (const item of result.output || []) {
+        if (item.type !== "message") continue;
+        for (const part of item.content || []) {
+            if (part.type === "output_text" && part.text) {
+                return part.text;
+            }
+        }
+    }
+    return "";
 }
 
 export default {
