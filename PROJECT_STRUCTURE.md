@@ -25,8 +25,8 @@ Elke cursus heeft een stabiele identifier: het laatste segment van de Coursera-U
 course/microsoft-enterprise-product-management-fundamentals/
 ├── html/         (ruw, buiten Git)
 ├── text/         (ruw, buiten Git)
-├── markdown/     (brontekst per les, in Git)
-├── raw.md        (alle markdown-lessen samengevoegd, in de echte cursusvolgorde)
+├── markdown/     (brontekst per les, buiten Git)
+├── raw.md        (alle markdown-lessen samengevoegd, in de echte cursusvolgorde; buiten Git)
 └── translated/   (de vertaalde content, één bestand per module: module-1.md, module-2.md, ...)
 
 data/microsoft-enterprise-product-management-fundamentals/

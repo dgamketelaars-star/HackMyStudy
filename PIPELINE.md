@@ -254,8 +254,9 @@ ingevuld te worden met de uitgegeven `workers.dev`-URL — zie de stappen boveni
 | `_archive/` | Oude testbestanden, duplicaten, prototype-pagina's. Bewaard maar niet actief. |
 
 `course/<slug>/translated/*.md` is **geen** tijdelijk bestand — dat is de daadwerkelijke
-HackMyStudy-content (het resultaat van de OpenAI-vertaalstap) en hoort dus wél in Git, net als
-`course/<slug>/markdown/` (de brontekst).
+HackMyStudy-content (het resultaat van de OpenAI-vertaalstap) en hoort dus wél in Git.
+`course/<slug>/markdown/` (de brontekst) en `raw.md` blijven lokaal: dat is de originele
+Coursera-tekst.
 
 ## Bestanden die nooit in Git horen
 
@@ -266,6 +267,7 @@ HackMyStudy-content (het resultaat van de OpenAI-vertaalstap) en hoort dus wél 
 | `.env` | Voor toekomstige secrets/API-keys. |
 | `__pycache__/`, `*.pyc`, `.ruff_cache/` | Gegenereerde bytecode/lint-cache. |
 | `course/*/html/`, `course/*/text/` | Groot en mogelijk auteursrechtelijk gevoelig (ruwe Coursera-content). |
+| `course/*/markdown/`, `course/*/raw.md` | Originele Coursera-lesteksten: auteursrechtelijk beschermd, alleen lokaal te gebruiken. |
 | `_archive/` | Bewust buiten Git gehouden — oude/afgekeurde bestanden horen niet in de geschiedenis. |
 
 Vastgelegd in `.gitignore` (let op: het patroon is `course/*/html/` — met een wildcard voor de

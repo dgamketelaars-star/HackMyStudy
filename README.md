@@ -75,8 +75,9 @@ Alles loopt via één startpunt: `python run.py --help`. De volledige uitleg per
   makkelijk te hosten en blijft werken zonder onderhoud aan dependencies.
 - **Eerlijk bij fouten.** Is er geen Q&A-backend bereikbaar, dan zegt het vragenpaneel dat. Het
   toont nooit een nep-antwoord.
-- **Privacy en auteursrecht.** Browserprofiel, cookies, ruwe scrape-cache en secrets staan in
-  `.gitignore` en worden nooit gepubliceerd.
+- **Privacy en auteursrecht.** Browserprofiel, cookies, secrets en alle originele
+  cursusteksten (ruwe scrape-cache en markdown-brontekst) staan in `.gitignore` en blijven
+  lokaal. In de repo staat alleen mijn eigen herschreven versie.
 
 ## Status
 
